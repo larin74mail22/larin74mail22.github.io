@@ -28,3 +28,25 @@
     num.textContent = '0'+(i+1)+' / 03';
   }));
 })();
+
+;(() => {
+ const frame=document.getElementById('jarvis-current');
+ if(!frame) return;
+ const image=frame.querySelector('img'), picks=Array.from(document.querySelectorAll('#jarvis-desk .skin-frames button'));
+ function select(i){
+  const chosen=picks[i], src=chosen.getAttribute('data-src'), name=chosen.getAttribute('data-title');
+  picks.forEach((b,n)=>b.setAttribute('aria-pressed',n===i?'true':'false'));
+  image.src=src;image.alt=chosen.getAttribute('data-caption');frame.setAttribute('href',src);
+  frame.dataset.title='Jarvis Desk · '+name+' · экран Honor';frame.setAttribute('aria-label','Увеличить экран: '+name);
+ }
+ picks.forEach((b,i)=>{
+  b.addEventListener('click',()=>select(i));
+  b.addEventListener('keydown',e=>{
+   let n;
+   if(e.key==='ArrowRight') n=(i+1)%picks.length;
+   else if(e.key==='ArrowLeft') n=(i+picks.length-1)%picks.length;
+   else if(e.key==='Home') n=0; else if(e.key==='End') n=picks.length-1; else return;
+   e.preventDefault(); picks[n].focus();select(n);
+  });
+ });
+})();
